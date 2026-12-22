@@ -5,7 +5,7 @@
 | Last updated | GitHub account | Summary |
 | --- | --- | --- |
 | 2026-12-23 14:05 (UTC+8) | [xym0116](https://github.com/xym0116) | Add fire alarm; Fix door |
-| 2026-12-23 13:40 (UTC+8) | [alice](https://github.com/alice) | [feature/cat] Cat runs away from fire |
+| 2026-12-23 13:40 (UTC+8) | 組員A | [feature/cat] Cat runs away from fire |
 | 2026-12-23 12:10 (UTC+8) | [xym0116](https://github.com/xym0116) | Merged PR #5: Add the briefing room |
 
 （上面是範例，真正的紀錄在這份 README 的最下面。）
