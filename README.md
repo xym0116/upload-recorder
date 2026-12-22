@@ -72,5 +72,6 @@ jobs:
 <!-- upload-recorder:start -->
 | Last updated | GitHub account | Summary |
 | --- | --- | --- |
+| 2026-12-23 05:30 (UTC+8) | [xym0116](https://github.com/xym0116) | [test/pr] Test commit one; Test a\|b two |
 | 2026-12-23 05:30 (UTC+8) | [xym0116](https://github.com/xym0116) | Add upload recorder |
 <!-- upload-recorder:end -->
