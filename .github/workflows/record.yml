@@ -1,0 +1,60 @@
+# Reusable workflow: call it from another repository (see README.md).
+name: Upload recorder
+
+on:
+  workflow_call:
+    inputs:
+      max-rows:
+        description: How many rows the table keeps (newest on top)
+        type: number
+        default: 50
+      readme-path:
+        description: The README file to write the table into
+        type: string
+        default: README.md
+      time-zone:
+        description: Time zone for "Last updated"
+        type: string
+        default: Asia/Taipei
+      time-zone-label:
+        description: Shown after the time
+        type: string
+        default: UTC+8
+
+permissions:
+  contents: write
+
+# No "concurrency" here on purpose: GitHub keeps only one waiting run per group and cancels the
+# others, which would lose records. record.js retries when two runs write at the same moment.
+
+jobs:
+  record:
+    if: github.event_name == 'push' && github.event.deleted == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Get the recorder script
+        uses: actions/checkout@v4
+        with:
+          repository: xym0116/upload-recorder
+          ref: main
+          path: .upload-recorder
+          persist-credentials: false
+      - name: Add a row to the README
+        uses: actions/github-script@v7
+        env:
+          MAX_ROWS: ${{ inputs.max-rows }}
+          README_PATH: ${{ inputs.readme-path }}
+          TIME_ZONE: ${{ inputs.time-zone }}
+          TIME_ZONE_LABEL: ${{ inputs.time-zone-label }}
+        with:
+          script: |
+            const record = require(`${process.env.GITHUB_WORKSPACE}/.upload-recorder/scripts/record.js`);
+            await record({ github, context, core, options: {
+              maxRows: process.env.MAX_ROWS,
+              readmePath: process.env.README_PATH,
+              timeZone: process.env.TIME_ZONE,
+              timeZoneLabel: process.env.TIME_ZONE_LABEL,
+            }});

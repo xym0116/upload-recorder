@@ -1,0 +1,13 @@
+# This repository records its own uploads too (the same file goes into any other project).
+name: Record uploads
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    uses: xym0116/upload-recorder/.github/workflows/record.yml@main
