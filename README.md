@@ -66,3 +66,11 @@ jobs:
 | `.github/workflows/upload-recorder.yml` | 這個倉庫自己也用它記錄 |
 
 小提醒：主分支（main）會多出機器人的紀錄 commit，所以在 main 上 push 之前，GitHub Desktop 有時會要你先 Pull，這是正常的。
+
+## Upload records
+
+<!-- upload-recorder:start -->
+| Last updated | GitHub account | Summary |
+| --- | --- | --- |
+| 2026-12-23 05:30 (UTC+8) | [xym0116](https://github.com/xym0116) | Add upload recorder |
+<!-- upload-recorder:end -->
